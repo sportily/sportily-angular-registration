@@ -184,7 +184,9 @@ module.controller 'SportilyRegistrationCtrl', [
         saveAll = ->
             roles = $scope.roles.map (r) ->
                 rule = findRole(r.type)
-                r.competition_id = $scope.activeCompetitionId if rule && !rule.requires_team
+                if rule && !rule.requires_team
+                    r.competition_id = null
+                    r.organisation_id = $scope.state.selectedRegionId || $scope.organisationId
                 r
 
             if $scope.member.photography? && $scope.member.photography != ''

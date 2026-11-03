@@ -222,7 +222,8 @@
           var rule;
           rule = findRole(r.type);
           if (rule && !rule.requires_team) {
-            r.competition_id = $scope.activeCompetitionId;
+            r.competition_id = null;
+            r.organisation_id = $scope.state.selectedRegionId || $scope.organisationId;
           }
           return r;
         });
