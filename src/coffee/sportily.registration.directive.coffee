@@ -52,7 +52,7 @@ module.directive('paymentButton', ($q, StripeService, Organisations, PaymentServ
 
           $scope.pay = ->
 
-              return StripeService.getSession($scope.total, $scope.email, "Sportily League Fees", $scope.paymentOrganisation.name + ' League Registration Fees', $scope.paymentOrganisation.payment_details
+              return StripeService.getSession($scope.total, $scope.email, "Sportily League Fees", $scope.paymentOrganisation.name + ' League Registration Fees', $scope.paymentOrganisation.payment_details, $scope.member
               ).then((session) ->
                   return PaymentService.take(session.id, $scope.member, $scope.amount, $scope.paymentOrganisation).then(() ->
                       return session;

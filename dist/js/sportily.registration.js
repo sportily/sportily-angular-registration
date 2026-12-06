@@ -408,7 +408,7 @@
         arePaymentsPossible($scope);
         $scope.total = getTotal($scope.member);
         return $scope.pay = function() {
-          return StripeService.getSession($scope.total, $scope.email, "Sportily League Fees", $scope.paymentOrganisation.name + ' League Registration Fees', $scope.paymentOrganisation.payment_details).then(function(session) {
+          return StripeService.getSession($scope.total, $scope.email, "Sportily League Fees", $scope.paymentOrganisation.name + ' League Registration Fees', $scope.paymentOrganisation.payment_details, $scope.member).then(function(session) {
             return PaymentService.take(session.id, $scope.member, $scope.amount, $scope.paymentOrganisation).then(function() {
               return session;
             });
@@ -587,15 +587,25 @@
 
   module.factory('StripeService', function($q, StripePublishableKey, SportilyApi) {
     return {
-      getSession: function(amount, email, name, description, organisation) {
-        return SportilyApi.all('stripe').customGET('', {
+      getSession: function(amount, email, name, description, organisation, member) {
+        var params;
+        params = {
           amount: amount,
           email: email,
           name: name,
           source: 'website',
           description: description,
           organisation_id: organisation.id
-        });
+        };
+        if (member != null) {
+          if (member.id != null) {
+            params.member_id = member.id;
+          }
+          if (member.season_id != null) {
+            params.season_id = member.season_id;
+          }
+        }
+        return SportilyApi.all('stripe').customGET('', params);
       },
       redirectToPayment: function(stripeAccountId, sessionId) {
         var stripe;

@@ -1,15 +1,19 @@
 module = angular.module('sportily.registration.services', ['sportily.api']);
 
 module.factory 'StripeService', ($q, StripePublishableKey, SportilyApi) ->
-         getSession: (amount, email, name, description, organisation) ->
-             return SportilyApi.all('stripe').customGET('', {
+         getSession: (amount, email, name, description, organisation, member) ->
+             params = {
                   amount: amount,
                   email: email,
                   name: name,
                   source: 'website',
                   description: description,
                   organisation_id: organisation.id
-              })
+              }
+             if member?
+                 params.member_id = member.id if member.id?
+                 params.season_id = member.season_id if member.season_id?
+             return SportilyApi.all('stripe').customGET('', params)
           redirectToPayment: (stripeAccountId, sessionId) ->
             stripe = Stripe(StripePublishableKey, {
                 stripeAccount: stripeAccountId
